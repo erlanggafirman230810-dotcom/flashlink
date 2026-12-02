@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f1115" />
+  <meta name="description" content="Flashlink Studio — prepare media and save eligible files directly to your USB drive." />
+  <title>Flashlink Studio — YouTube to Flashdisk Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-red"></div>
+  <div class="ambient ambient-blue"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Flashlink Studio home">
+      <span class="brand-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4L17.2 12 9 6.8Z" fill="currentColor"/></svg></span>
+      <span class="brand-arrow">→</span>
+      <span class="brand-usb" aria-hidden="true"><i></i><b></b></span>
+      <span class="brand-name">YouTube <em>to Flashdisk</em> Converter</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link active" href="#home" data-nav="home"><span>⌂</span> Home</a>
+      <button class="nav-link" id="open-history-btn" type="button" data-nav="history" title="Lihat aktivitas dan riwayat link"><span>◷</span> History</button>
+      <button class="nav-link" id="open-settings-btn" type="button" data-nav="settings" title="Atur perilaku aplikasi"><span>⚙</span> Settings</button>
+      <button class="nav-link" id="open-help-btn" type="button" data-nav="help" title="Panduan menggunakan Flashlink"><span>ⓘ</span> Help</button>
+    </nav>
+    <button class="avatar" id="profile-btn" type="button" aria-label="Masuk dengan Google" title="Akun dan sinkronisasi history"><span id="avatar-label">G</span></button>
+  </header>
+
+  <main id="home" class="shell">
+    <section class="hero-panel">
+      <div class="hero-topline"><span class="youtube-mini">▶</span> VIDEO WORKSPACE <span class="topline-dot"></span> DIRECT USB OUTPUT</div>
+      <div class="hero-heading">
+        <p class="eyebrow">YOUR MEDIA. YOUR DRIVE.</p>
+        <h1>YouTube to <span>Flashdisk</span><br class="mobile-break" /> Converter</h1>
+        <p class="hero-subtitle">Prepare your media and send eligible files straight to your USB drive.</p>
+      </div>
+
+      <div class="url-row">
+        <label class="url-field" for="youtube-url">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7M13.4 10.6a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"/></svg>
+          <input id="youtube-url" type="url" placeholder="Paste YouTube link or authorized direct media URL..." autocomplete="off" spellcheck="false" aria-label="YouTube link or direct media URL" />
+          <button id="paste-btn" class="paste-btn" type="button" title="Tempel link dari clipboard"><span>▣</span> Auto Paste</button>
+        </label>
+        <button id="process-btn" class="process-btn" type="button" title="Process an authorized media source and write it to USB"><span>▶</span> Process</button>
+      </div>
+
+      <div class="source-tools">
+        <input id="media-file-input" type="file" accept="audio/*,video/*,.mp3,.mp4,.m4a,.mov,.mkv,.wav,.webm,.aac,.flac" hidden />
+        <button id="choose-file-btn" class="choose-file-btn" type="button"><span>＋</span> Choose media file</button>
+        <span id="selected-file-label" class="selected-file-label">Or choose a media file you own / are authorized to use.</span>
+        <button id="clear-file-btn" class="clear-file-btn" type="button" hidden aria-label="Remove selected file">×</button>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="video-card glass-card" aria-label="Video preview">
+          <div class="card-label"><span class="live-dot"></span> VIDEO PREVIEW</div>
+          <div id="thumbnail-wrap" class="thumbnail-wrap">
+            <div class="thumbnail-placeholder" id="thumbnail-placeholder">
+              <div class="placeholder-orbit orbit-one"></div>
+              <div class="placeholder-orbit orbit-two"></div>
+              <div class="placeholder-play">▶</div>
+              <span>PASTE A LINK TO PREVIEW</span>
+            </div>
+            <img id="video-thumbnail" alt="YouTube video thumbnail" hidden />
+            <span id="video-duration" class="duration" hidden>YOUTUBE</span>
+          </div>
+          <div class="video-info">
+            <div class="video-title-row">
+              <div>
+                <h2 id="video-title">Your video preview will appear here</h2>
+                <p id="video-meta">Paste a YouTube link to load its thumbnail</p>
+              </div>
+              <span class="more-dots" aria-hidden="true">•••</span>
+            </div>
+            <div class="preview-status"><span class="status-check">✓</span><span id="preview-status-text">Waiting for video URL</span></div>
+          </div>
+        </section>
+
+        <section class="transfer-stage" aria-label="USB transfer status">
+          <div class="stage-heading">
+            <div>
+              <p class="card-label">DESTINATION DEVICE</p>
+              <h2>Ready to transfer<span class="heading-period">.</span></h2>
+            </div>
+            <span id="usb-status-pill" class="status-pill disconnected"><i></i><span id="usb-status-label">NOT CONNECTED</span></span>
+          </div>
+
+          <div id="usb-scene" class="usb-scene is-disconnected">
+            <div class="scene-grid"></div>
+            <div class="socket-shadow"></div>
+            <div class="usb-port"><span></span><span></span></div>
+            <div class="energy energy-red"></div>
+            <div class="energy energy-blue"></div>
+            <div class="usb-drive" aria-hidden="true">
+              <div class="usb-plug"><span class="plug-hole hole-one"></span><span class="plug-hole hole-two"></span></div>
+              <div class="usb-neck"></div>
+              <div class="usb-body">
+                <div class="usb-top"><span class="usb-symbol">↗</span><span class="usb-brand">FLASH<span>LINK</span></span></div>
+                <div class="usb-side"></div>
+                <div class="usb-led"></div>
+                <div class="usb-label">USB 3.0</div>
+              </div>
+              <div class="usb-cap"></div>
+            </div>
+            <div class="scene-caption"><span class="scene-caption-dot"></span><span id="scene-caption-text">Waiting for a USB drive</span></div>
+            <div class="scene-spark spark-a"></div><div class="scene-spark spark-b"></div><div class="scene-spark spark-c"></div>
+            <div class="scene-reflection"></div>
+          </div>
+
+          <div class="usb-controls">
+            <div class="usb-device-copy">
+              <span class="device-icon">⌁</span>
+              <div><strong id="usb-device-name">No drive selected</strong><small id="usb-device-detail">Connect a USB drive to continue</small></div>
+            </div>
+            <div class="usb-actions">
+              <button id="test-write-btn" class="test-write-btn" type="button" disabled title="Tulis file kecil untuk menguji akses USB">Test Write</button>
+              <button id="connect-usb-btn" class="connect-btn" type="button" title="Pilih folder tujuan di flashdisk"><span>＋</span> Connect USB</button>
+            </div>
+          </div>
+
+          <div class="format-area">
+            <div class="format-heading"><span class="format-icon">▱</span> OUTPUT FORMAT</div>
+            <div class="format-options" role="group" aria-label="Output format">
+              <button class="format-option selected" data-format="mp3" type="button" aria-pressed="true"><span class="format-symbol">♫</span><span><b>MP3</b><small>Audio</small></span><i class="format-radio"></i></button>
+              <button class="format-option" data-format="mp4" type="button" aria-pressed="false"><span class="format-symbol">▣</span><span><b>MP4</b><small>Video</small></span><i class="format-radio"></i></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="transfer-progress" id="transfer-progress" hidden>
+        <div class="progress-top"><span id="progress-label">Preparing transfer</span><strong id="progress-percent">0%</strong></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+      </div>
+
+      <div class="notice" id="notice" role="status" aria-live="polite">
+        <span class="notice-icon">i</span>
+        <span id="notice-text">Connect a USB drive first. Your browser will ask you to choose its destination folder.</span>
+        <button id="notice-close" type="button" aria-label="Dismiss notification">×</button>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature"><span class="feature-icon red">ϟ</span><div><b>Fast workflow</b><small>Simple and focused</small></div></div>
+        <div class="feature"><span class="feature-icon blue">⌁</span><div><b>Direct USB output</b><small>No Downloads folder needed</small></div></div>
+        <div class="feature"><span class="feature-icon violet">▤</span><div><b>MP3 / MP4</b><small>Choose your format</small></div></div>
+        <div class="feature"><span class="feature-icon green">✓</span><div><b>Local control</b><small>You choose the destination</small></div></div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>FLASHLINK <b>STUDIO</b></span><span>Browser-based USB workspace <i>•</i> v0.3</span></footer>
+  </main>
+
+  <!-- HISTORY -->
+  <dialog class="app-dialog" id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-head"><div><p class="dialog-kicker">YOUR ACTIVITY</p><h2 id="history-title">History</h2><p class="dialog-subtitle">Riwayat link yang pernah kamu periksa di perangkat ini.</p></div><button class="icon-close" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+    <div class="history-toolbar"><span id="history-count">0 activities</span><div class="toolbar-actions"><button class="subtle-btn" id="clear-cache-btn" type="button" title="Hapus cache sementara aplikasi">Clear cache</button><button class="danger-btn" id="clear-history-btn" type="button" title="Hapus seluruh riwayat">Clear history</button></div></div>
+    <div id="history-list" class="history-list"><div class="empty-state"><span class="empty-icon">◷</span><b>Belum ada aktivitas</b><p>Link yang kamu periksa akan muncul di sini.</p></div></div>
+    <div class="dialog-foot"><span class="privacy-note">History lokal tersimpan di browser. Login Google untuk sinkronisasi cloud.</span><button class="primary-small" type="button" data-open-account>Connect Google</button></div>
+  </dialog>
+
+  <!-- SETTINGS -->
+  <dialog class="app-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><div><p class="dialog-kicker">MAKE IT YOURS</p><h2 id="settings-title">Settings</h2><p class="dialog-subtitle">Atur cara Flashlink bekerja di browser ini.</p></div><button class="icon-close" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+    <div class="settings-list">
+      <label class="setting-row"><span class="setting-icon blue">⌁</span><span class="setting-copy"><b>Automatic USB check</b><small>Periksa folder flashdisk terpilih secara berkala. Browser tetap membutuhkan izin akses.</small></span><input id="auto-detect-toggle" class="switch" type="checkbox" checked /></label>
+      <label class="setting-row"><span class="setting-icon violet">✧</span><span class="setting-copy"><b>Smooth 3D animations</b><small>Aktifkan gerakan USB, glow, dan transisi antarmuka.</small></span><input id="motion-toggle" class="switch" type="checkbox" checked /></label>
+      <label class="setting-row"><span class="setting-icon green">ⓘ</span><span class="setting-copy"><b>Helpful messages</b><small>Tampilkan tips dan panduan singkat saat menggunakan fitur.</small></span><input id="tips-toggle" class="switch" type="checkbox" checked /></label>
+    </div>
+    <div class="settings-info"><b>Browser compatibility</b><span id="browser-support">Checking browser support…</span><small>Untuk akses USB, gunakan Chrome atau Edge terbaru melalui HTTPS atau localhost.</small></div>
+    <div class="dialog-foot"><button class="subtle-btn" id="reset-settings-btn" type="button">Reset defaults</button><button class="primary-small" type="button" data-close-dialog>Done</button></div>
+  </dialog>
+
+  <!-- HELP -->
+  <dialog class="app-dialog help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><div><p class="dialog-kicker">QUICK GUIDE</p><h2 id="help-title">How can we help?</h2><p class="dialog-subtitle">Panduan singkat untuk mulai menggunakan Flashlink Studio.</p></div><button class="icon-close" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+    <div class="help-grid">
+      <article class="help-card"><span class="help-number">01</span><div><b>Connect your USB</b><p>Klik <strong>Connect USB</strong>, pilih folder tujuan di flashdisk, lalu izinkan akses baca/tulis.</p></div></article>
+      <article class="help-card"><span class="help-number">02</span><div><b>Choose an authorized source</b><p>Link YouTube hanya menampilkan metadata. Untuk memproses, pilih file sumber milikmu atau URL unduhan langsung yang memang diizinkan pemilik konten.</p></div></article>
+      <article class="help-card"><span class="help-number">03</span><div><b>Convert to MP3 / MP4</b><p>Mesin FFmpeg mengonversi file audio/video. MP3 mengambil audio; MP4 memerlukan stream video.</p></div></article>
+      <article class="help-card"><span class="help-number">04</span><div><b>Transfer to USB</b><p>Hasil proses ditulis ke folder USB yang kamu pilih. Progress menunjukkan byte yang benar-benar ditransfer.</p></div></article>
+    </div>
+    <div class="help-callout"><span>!</span><p><b>Good to know</b> — Aplikasi tidak mengekstrak stream dari YouTube. Untuk video milikmu, gunakan file sumber dari YouTube Studio atau sumber unduhan resmi. Backend memproses file sementara lalu menghapusnya; hasil akhirnya ditulis langsung ke folder USB, bukan ke Downloads.</p></div>
+    <div class="dialog-foot"><span class="privacy-note">Masih bingung? Mulai dengan tombol Connect USB.</span><button class="primary-small" type="button" data-close-dialog>Got it</button></div>
+  </dialog>
+
+  <!-- ACCOUNT -->
+  <dialog class="app-dialog account-dialog" id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-head"><div><p class="dialog-kicker">PERSONAL WORKSPACE</p><h2 id="account-title">Your account</h2><p class="dialog-subtitle">Simpan history dan akses dari browser lain dengan Google.</p></div><button class="icon-close" type="button" data-close-dialog aria-label="Tutup">×</button></div>
+    <div class="account-profile" id="account-profile">
+      <div class="google-mark">G</div><div><b id="account-status-title">Continue with Google</b><p id="account-status-copy">Login untuk menyinkronkan riwayat ke akun Google kamu.</p></div>
+    </div>
+    <button class="google-btn" id="google-signin-btn" type="button"><span class="google-g">G</span> Continue with Google</button>
+    <button class="subtle-btn full-width" id="google-signout-btn" type="button" hidden>Sign out</button>
+    <div class="account-note"><b>Privasi akun</b><p>Riwayat lokal tetap tersedia tanpa login. Saat login diaktifkan, riwayat disimpan di Firestore pada ruang akun kamu. Konfigurasi Firebase diperlukan oleh pemilik aplikasi sebelum Google Sign-In aktif.</p></div>
+    <div class="dialog-foot"><span class="privacy-note" id="account-sync-status">Local history is active</span><button class="primary-small" type="button" data-close-dialog>Close</button></div>
+  </dialog>
+
+  <script src="api-config.js"></script>
+  <script src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
